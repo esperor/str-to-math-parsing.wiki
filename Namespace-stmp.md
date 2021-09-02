@@ -3,8 +3,11 @@ Base class, also main UI class.
 
 public constructors:
 ```
-MathProblem() // creates an empty class object which need initialization
-MathProblem(std::string str) // creates an initialized with expression class object, ready to solve
+// creates an empty class object which need initialization
+MathProblem()
+
+// creates an initialized with expression class object, ready to solve
+MathProblem(std::string str) 
 ```
 public methods:
 ```
