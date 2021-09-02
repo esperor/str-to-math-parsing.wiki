@@ -21,3 +21,21 @@ Operation getElement(int index) const
 // returns string form of the expression in particular format - in development
 std::string getString(Format format = Format::None) const
 ```
+
+## stmp::Operation
+A class that represents a single operation via stmp::Operator, int pointing to another Operation's object and/or number. It doesn't have any UI at the moment, but it will be added later.
+
+## stmp::Format
+Enum class:
+```
+// No format is applied
+stmp::Format::None
+
+// Only adds spaces before and after operations
+// turns 'sqrt(8*9)-pow(2,2)' into 'sqrt(8 * 9) - pow(2,2)'
+stmp::Format::SpacesOnly
+
+// Applies the previous format and also replaces negate with '-'
+// turns 'negate(2+7*2)' into '-(2 + 7 * 2)'
+stmp::Format::SpacesAndNoNegate
+```
