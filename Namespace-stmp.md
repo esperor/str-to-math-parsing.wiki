@@ -3,10 +3,10 @@ Base class, also main UI class.
 
 public constructors:
 ```
-// creates an empty class object which need initialization
+// creates an empty class object which needs initialization through setExpression()
 MathProblem()
 
-// creates an initialized with expression class object, ready to solve
+// calls setExpression()
 MathProblem(std::string str) 
 ```
 public methods:
@@ -17,16 +17,25 @@ long double solve()
 // either calls solve() or returns the answer if already solved
 long double answer()
 
+// clears all the operations and initializes the object with new string which is getting immediately parsed
+void setExpression(std::string str)
+
 // returns stmp::Operation object which represents the operation of the expression at the index position 
 // (call after solve() or the result is empty object)
-Operation getElement(int index) const 
+Operation getElement(int index) const
+
+// returns last operation (there is no protection)
+Operation getLastElement() const
 
 // returns string form of the expression in particular format - in development
 std::string getString(Format format = Format::None) const
 ```
 
 ## stmp::Operation
-A class that represents a single operation via stmp::Operator, int pointing to another Operation's object and/or number. It doesn't have any UI at the moment, but it will be added later.
+A class that represents a single operation via stmp::Operator, int pointing to another Operation's object and/or number. Has only one getter atm:
+```
+Operator getOperator() const
+```
 
 ## stmp::Format
 Enum class:
